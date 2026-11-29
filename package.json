@@ -9,12 +9,14 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "vercel:dev": "vercel dev"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "csso": "^5.0.5",
     "dompurify": "^3.4.18",
+    "ipaddr.js": "^2.5.0",
     "jsonrepair": "^3.15.0",
     "lucide-react": "^1.72.0",
     "marked": "^18.2.1",
@@ -32,9 +34,10 @@
     "@types/chrome": "^0.3.7",
     "@types/csso": "^5.0.5",
     "@types/dompurify": "^3.0.5",
-    "@types/node": "^24.19.2",
+    "@types/node": "^24.19.4",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@vercel/node": "^34.0.0",
     "@vitejs/plugin-react": "^6.1.2",
     "eslint": "^10.14.0",
     "eslint-config-prettier": "^10.1.8",

@@ -23,6 +23,7 @@ import SqlFormatter from './features/sql-formatter/SqlFormatter';
 import JsonSchemaGenerator from './features/json-schema-generator/JsonSchemaGenerator';
 import OpenApiViewer from './features/openapi-viewer/OpenApiViewer';
 import CssToScssConverter from './features/css-to-scss/CssToScssConverter';
+import HttpHeadersAnalyzer from './features/http-headers-analyzer/HttpHeadersAnalyzer';
 
 function App() {
   const loadSettings = useAppStore((state) => state.loadSettings);
@@ -58,6 +59,7 @@ function App() {
       <Route path="/json-schema-generator" element={<JsonSchemaGenerator />} />
       <Route path="/openapi-viewer" element={<OpenApiViewer />} />
       <Route path="/css-to-scss" element={<CssToScssConverter />} />
+      <Route path="/http-headers-analyzer" element={<HttpHeadersAnalyzer />} />
     </Routes>
   );
 }
