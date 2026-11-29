@@ -20,6 +20,7 @@ import {
   Code2,
   FileJson,
   BookOpen,
+  ShieldCheck,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import AppLayout from './AppLayout';
@@ -162,6 +163,13 @@ const tools: Tool[] = [
     description: 'Convert CSS into clean, nested SCSS syntax.',
     path: '/css-to-scss',
     icon: FileCode2,
+  },
+  {
+    title: 'HTTP Headers Analyzer',
+    description:
+      'Inspect HTTP response headers, security policies, caching directives, and CORS configuration.',
+    path: '/http-headers-analyzer',
+    icon: ShieldCheck,
   },
 ];
 
