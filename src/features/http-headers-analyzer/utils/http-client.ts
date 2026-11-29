@@ -44,7 +44,7 @@ export const analyzeHttpHeaders = async (
     };
   } catch {
     throw new Error(
-      'Unable to access response headers. The server may block cross-origin requests through CORS.',
+      'Request blocked or failed. The target server may not allow cross-origin access (CORS). A backend proxy is required to inspect this response from the website.',
     );
   }
 };
