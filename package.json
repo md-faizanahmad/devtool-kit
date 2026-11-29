@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "vercel:dev": "vercel dev"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
