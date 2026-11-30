@@ -27,6 +27,49 @@ const ATTRIBUTE_MAP: Record<string, string> = {
   formnovalidate: 'formNoValidate',
   formtarget: 'formTarget',
   novalidate: 'noValidate',
+  'accept-charset': 'acceptCharset',
+  'http-equiv': 'httpEquiv',
+  'xlink:href': 'xlinkHref',
+  'xml:lang': 'xmlLang',
+  'xml:space': 'xmlSpace',
+  'xmlns:xlink': 'xmlnsXlink',
+};
+
+const SVG_ATTRIBUTE_MAP: Record<string, string> = {
+  'accent-height': 'accentHeight',
+  'alignment-baseline': 'alignmentBaseline',
+  'baseline-shift': 'baselineShift',
+  'clip-path': 'clipPath',
+  'clip-rule': 'clipRule',
+  'color-interpolation': 'colorInterpolation',
+  'color-interpolation-filters': 'colorInterpolationFilters',
+  'dominant-baseline': 'dominantBaseline',
+  'fill-opacity': 'fillOpacity',
+  'fill-rule': 'fillRule',
+  'flood-color': 'floodColor',
+  'flood-opacity': 'floodOpacity',
+  'font-family': 'fontFamily',
+  'font-size': 'fontSize',
+  'font-style': 'fontStyle',
+  'font-weight': 'fontWeight',
+  'letter-spacing': 'letterSpacing',
+  'marker-end': 'markerEnd',
+  'marker-mid': 'markerMid',
+  'marker-start': 'markerStart',
+  'stop-color': 'stopColor',
+  'stop-opacity': 'stopOpacity',
+  'stroke-dasharray': 'strokeDasharray',
+  'stroke-dashoffset': 'strokeDashoffset',
+  'stroke-linecap': 'strokeLinecap',
+  'stroke-linejoin': 'strokeLinejoin',
+  'stroke-miterlimit': 'strokeMiterlimit',
+  'stroke-opacity': 'strokeOpacity',
+  'stroke-width': 'strokeWidth',
+  'text-anchor': 'textAnchor',
+  'text-decoration': 'textDecoration',
+  'transform-origin': 'transformOrigin',
+  'word-spacing': 'wordSpacing',
+  'writing-mode': 'writingMode',
 };
 
 const VOID_ELEMENTS = new Set([
@@ -75,47 +118,65 @@ const BOOLEAN_ATTRIBUTES = new Set([
 const toCamelCase = (value: string): string =>
   value.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
 
+const escapeJsxText = (value: string): string =>
+  value.replace(/\{/g, '&#123;').replace(/\}/g, '&#125;');
+
+const escapeAttributeValue = (value: string): string =>
+  value
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/\{/g, '&#123;')
+    .replace(/\}/g, '&#125;');
+
 const convertStyle = (style: string): string => {
   const declarations = style
     .split(';')
     .map((declaration) => declaration.trim())
     .filter(Boolean);
 
-  const properties = declarations.map((declaration) => {
+  const properties = declarations.flatMap((declaration) => {
     const separatorIndex = declaration.indexOf(':');
 
-    if (separatorIndex === -1) return null;
+    if (separatorIndex === -1) return [];
 
     const property = declaration.slice(0, separatorIndex).trim();
     const value = declaration.slice(separatorIndex + 1).trim();
 
-    if (!property || !value) return null;
+    if (!property || !value) return [];
 
     const key = property.startsWith('--')
       ? `'${property}'`
       : toCamelCase(property);
 
-    return `${key}: '${value.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+    const escapedValue = value
+      .replace(/\\/g, '\\\\')
+      .replace(/'/g, "\\'")
+      .replace(/\n/g, ' ');
+
+    return [`${key}: '${escapedValue}'`];
   });
 
-  return `{ ${properties.filter(Boolean).join(', ')} }`;
+  return `{ ${properties.join(', ')} }`;
 };
-
-const escapeAttributeValue = (value: string): string =>
-  value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
 const convertAttribute = (attribute: Attr, quote: string): string => {
   const originalName = attribute.name.toLowerCase();
-  const name = ATTRIBUTE_MAP[originalName] ?? attribute.name;
 
   if (originalName === 'style') {
     return `style=${convertStyle(attribute.value)}`;
   }
 
+  const name =
+    ATTRIBUTE_MAP[originalName] ??
+    SVG_ATTRIBUTE_MAP[originalName] ??
+    attribute.name;
+
   if (BOOLEAN_ATTRIBUTES.has(originalName)) {
-    return attribute.value === ''
-      ? name
-      : `${name}={${attribute.value === 'true'}}`;
+    return `${name}={true}`;
+  }
+
+  if (originalName.startsWith('on')) {
+    return `${name}={${quote}${escapeAttributeValue(attribute.value)}${quote}}`;
   }
 
   return `${name}=${quote}${escapeAttributeValue(attribute.value)}${quote}`;
@@ -131,7 +192,15 @@ const convertNode = (
   if (node.nodeType === Node.TEXT_NODE) {
     const text = node.textContent ?? '';
 
-    return text.trim() ? `${indentation}${text.trim()}` : '';
+    if (!text.trim()) return '';
+
+    return `${indentation}${escapeJsxText(text.trim())}`;
+  }
+
+  if (node.nodeType === Node.COMMENT_NODE) {
+    const comment = node.textContent ?? '';
+
+    return `${indentation}{/* ${comment.replace(/\*\//g, '* /')} */}`;
   }
 
   if (node.nodeType !== Node.ELEMENT_NODE) {
@@ -158,6 +227,16 @@ const convertNode = (
 
   if (children.length === 0) {
     return `${indentation}${openingTag}></${tagName}>`;
+  }
+
+  const hasOnlyText = Array.from(element.childNodes).every(
+    (child) => child.nodeType === Node.TEXT_NODE,
+  );
+
+  if (hasOnlyText && children.length === 1) {
+    return `${indentation}${openingTag}>${escapeJsxText(
+      element.textContent?.trim() ?? '',
+    )}</${tagName}>`;
   }
 
   return [
