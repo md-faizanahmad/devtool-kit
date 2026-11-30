@@ -171,6 +171,13 @@ const tools: Tool[] = [
     path: '/http-headers-analyzer',
     icon: ShieldCheck,
   },
+  {
+    title: 'HTML to JSX Converter',
+    description:
+      'Convert HTML markup into React-compatible JSX with automatic attribute conversion and formatting options.',
+    path: '/html-to-jsx-converter',
+    icon: Code2,
+  },
 ];
 
 export default function HomePage() {
