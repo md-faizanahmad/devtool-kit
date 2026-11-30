@@ -3,6 +3,7 @@ import {
   Check,
   Clipboard,
   Copy,
+  Download,
   RotateCcw,
   Trash2,
   WandSparkles,
@@ -81,6 +82,26 @@ const HtmlToJsxConverter = () => {
     } catch {
       setCopied(false);
     }
+  };
+
+  const handleDownload = () => {
+    if (!result.jsx) return;
+
+    const blob = new Blob([result.jsx], {
+      type: 'text/plain;charset=utf-8',
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = 'converted-component.jsx';
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(url);
   };
 
   const handleExampleSelect = (example: (typeof HTML_EXAMPLES)[number]) => {
@@ -242,7 +263,7 @@ Example:
         {/* JSX Output */}
         {hasConverted && (
           <section className="min-w-0 space-y-3">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="text-sm font-semibold text-text-primary">
                   JSX Output
@@ -252,15 +273,27 @@ Example:
                 </p>
               </div>
 
-              <button
-                type="button"
-                onClick={handleCopy}
-                disabled={!result.jsx}
-                className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm text-text-secondary transition-colors hover:bg-input disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {copied ? <Check size={15} /> : <Copy size={15} />}
-                {copied ? 'Copied' : 'Copy'}
-              </button>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  disabled={!result.jsx}
+                  className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm text-text-secondary transition-colors hover:bg-input disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {copied ? <Check size={15} /> : <Copy size={15} />}
+                  {copied ? 'Copied' : 'Copy'}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleDownload}
+                  disabled={!result.jsx}
+                  className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm text-text-secondary transition-colors hover:bg-input disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <Download size={15} />
+                  Download
+                </button>
+              </div>
             </div>
 
             {result.error ? (
