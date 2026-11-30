@@ -10,12 +10,53 @@ import {
 import { useState } from 'react';
 import { useHtmlToJsx } from '../hooks/useHtmlToJsx';
 
+const HTML_EXAMPLES = [
+  {
+    label: 'Simple Card',
+    value: `<div class="card">
+  <img src="/image.png" alt="Product" />
+  <h2>Product Title</h2>
+  <p>Product description goes here.</p>
+  <button class="primary-btn">Learn More</button>
+</div>`,
+  },
+  {
+    label: 'Form',
+    value: `<form class="contact-form">
+  <label for="email">Email Address</label>
+  <input
+    type="email"
+    id="email"
+    placeholder="Enter your email"
+    required
+  />
+  <button type="submit">Submit</button>
+</form>`,
+  },
+  {
+    label: 'Navigation',
+    value: `<nav class="navbar">
+  <a href="/">Home</a>
+  <a href="/about">About</a>
+  <a href="/contact">Contact</a>
+</nav>`,
+  },
+];
+
 const HtmlToJsxConverter = () => {
   const { html, setHtml, result, options, updateOption, convert, clear } =
     useHtmlToJsx();
 
   const [hasConverted, setHasConverted] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [selectedExample, setSelectedExample] = useState('');
+
+  const handleInputChange = (value: string) => {
+    setHtml(value);
+    setHasConverted(false);
+    setCopied(false);
+    setSelectedExample('');
+  };
 
   const handleConvert = () => {
     convert();
@@ -27,6 +68,7 @@ const HtmlToJsxConverter = () => {
     clear();
     setHasConverted(false);
     setCopied(false);
+    setSelectedExample('');
   };
 
   const handleCopy = async () => {
@@ -41,8 +83,9 @@ const HtmlToJsxConverter = () => {
     }
   };
 
-  const handleInputChange = (value: string) => {
-    setHtml(value);
+  const handleExampleSelect = (example: (typeof HTML_EXAMPLES)[number]) => {
+    setHtml(example.value);
+    setSelectedExample(example.label);
     setHasConverted(false);
     setCopied(false);
   };
@@ -71,6 +114,26 @@ const HtmlToJsxConverter = () => {
         </button>
       </div>
 
+      {/* Examples */}
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-sm text-text-secondary">Try an example:</span>
+
+        {HTML_EXAMPLES.map((example) => (
+          <button
+            key={example.label}
+            type="button"
+            onClick={() => handleExampleSelect(example)}
+            className={`rounded-lg border px-3 py-1.5 text-xs transition-colors ${
+              selectedExample === example.label
+                ? 'border-primary bg-primary/10 text-primary'
+                : 'border-border text-text-secondary hover:bg-input'
+            }`}
+          >
+            {example.label}
+          </button>
+        ))}
+      </div>
+
       {/* Conversion Options */}
       <div className="flex flex-wrap items-center gap-4 rounded-xl border border-border bg-input/30 p-4">
         <div className="flex items-center gap-2">
@@ -87,6 +150,7 @@ const HtmlToJsxConverter = () => {
                 event.target.value as 'single' | 'double',
               );
               setHasConverted(false);
+              setCopied(false);
             }}
             className="rounded-lg border border-border bg-input px-3 py-2 text-sm text-text-primary outline-none focus:border-primary"
           >
@@ -106,6 +170,7 @@ const HtmlToJsxConverter = () => {
             onChange={(event) => {
               updateOption('indentSize', Number(event.target.value));
               setHasConverted(false);
+              setCopied(false);
             }}
             className="rounded-lg border border-border bg-input px-3 py-2 text-sm text-text-primary outline-none focus:border-primary"
           >
@@ -121,6 +186,7 @@ const HtmlToJsxConverter = () => {
             onChange={(event) => {
               updateOption('useFragment', event.target.checked);
               setHasConverted(false);
+              setCopied(false);
             }}
             className="accent-primary"
           />
@@ -136,7 +202,7 @@ const HtmlToJsxConverter = () => {
       >
         {/* HTML Input */}
         <section className="min-w-0 space-y-3">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <div>
               <h3 className="text-sm font-semibold text-text-primary">
                 HTML Input
@@ -169,11 +235,11 @@ Example:
           />
 
           <p className="text-xs text-text-secondary">
-            Tip: You can paste complete HTML snippets or individual elements.
+            You can paste complete HTML snippets or individual elements.
           </p>
         </section>
 
-        {/* JSX Output - Only after conversion */}
+        {/* JSX Output */}
         {hasConverted && (
           <section className="min-w-0 space-y-3">
             <div className="flex items-center justify-between gap-2">
@@ -182,7 +248,7 @@ Example:
                   JSX Output
                 </h3>
                 <p className="text-xs text-text-secondary">
-                  Your converted React-compatible markup
+                  Converted React-compatible markup
                 </p>
               </div>
 
@@ -223,7 +289,7 @@ Example:
         )}
       </div>
 
-      {/* Error */}
+      {/* Conversion Error */}
       {!hasConverted && result.error && (
         <p className="text-sm text-red-500" role="alert">
           {result.error}
