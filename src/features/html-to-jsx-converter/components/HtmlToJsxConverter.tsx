@@ -1,84 +1,78 @@
-import { ArrowRightLeft, Copy, RotateCcw, Trash2 } from 'lucide-react';
+import {
+  ArrowRight,
+  Check,
+  Clipboard,
+  Copy,
+  RotateCcw,
+  Trash2,
+  WandSparkles,
+} from 'lucide-react';
+import { useState } from 'react';
 import { useHtmlToJsx } from '../hooks/useHtmlToJsx';
 
 const HtmlToJsxConverter = () => {
   const { html, setHtml, result, options, updateOption, convert, clear } =
     useHtmlToJsx();
 
-  const copyResult = async () => {
+  const [hasConverted, setHasConverted] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const handleConvert = () => {
+    convert();
+    setHasConverted(true);
+    setCopied(false);
+  };
+
+  const handleClear = () => {
+    clear();
+    setHasConverted(false);
+    setCopied(false);
+  };
+
+  const handleCopy = async () => {
     if (!result.jsx) return;
 
-    await navigator.clipboard.writeText(result.jsx);
+    try {
+      await navigator.clipboard.writeText(result.jsx);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  const handleInputChange = (value: string) => {
+    setHtml(value);
+    setHasConverted(false);
+    setCopied(false);
   };
 
   return (
     <div className="space-y-6">
+      {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold text-text-primary">
-          HTML to JSX Converter
-        </h2>
+        <div>
+          <h2 className="text-lg font-semibold text-text-primary">
+            HTML to JSX Converter
+          </h2>
+          <p className="mt-1 text-sm text-text-secondary">
+            Paste HTML, customize your preferences, and convert it into JSX.
+          </p>
+        </div>
 
         <button
           type="button"
-          onClick={clear}
-          className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm text-text-secondary hover:bg-input"
+          onClick={handleClear}
+          disabled={!html && !result.jsx}
+          className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm text-text-secondary transition-colors hover:bg-input disabled:cursor-not-allowed disabled:opacity-50"
         >
-          <Trash2 size={16} />
-          Clear
+          <Trash2 size={15} />
+          Clear all
         </button>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
-        <div className="space-y-2">
-          <label
-            htmlFor="html-input"
-            className="text-sm font-medium text-text-primary"
-          >
-            HTML Input
-          </label>
-
-          <textarea
-            id="html-input"
-            value={html}
-            onChange={(event) => setHtml(event.target.value)}
-            placeholder='<div class="container"><h1>Hello World</h1></div>'
-            spellCheck={false}
-            className="min-h-72 w-full resize-y rounded-xl border border-border bg-input p-4 font-mono text-sm text-text-primary outline-none focus:border-primary"
-          />
-        </div>
-
-        <div className="space-y-2">
-          <div className="flex items-center justify-between gap-2">
-            <label
-              htmlFor="jsx-output"
-              className="text-sm font-medium text-text-primary"
-            >
-              JSX Output
-            </label>
-
-            <button
-              type="button"
-              onClick={copyResult}
-              disabled={!result.jsx}
-              className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm text-text-secondary hover:bg-input disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <Copy size={15} />
-              Copy
-            </button>
-          </div>
-
-          <textarea
-            id="jsx-output"
-            value={result.jsx}
-            readOnly
-            placeholder="Converted JSX will appear here..."
-            spellCheck={false}
-            className="min-h-72 w-full resize-y rounded-xl border border-border bg-input p-4 font-mono text-sm text-text-primary outline-none"
-          />
-        </div>
-      </div>
-
-      <div className="flex flex-wrap items-center gap-4 rounded-xl border border-border p-4">
+      {/* Conversion Options */}
+      <div className="flex flex-wrap items-center gap-4 rounded-xl border border-border bg-input/30 p-4">
         <div className="flex items-center gap-2">
           <label htmlFor="quote-style" className="text-sm text-text-secondary">
             Quotes
@@ -87,13 +81,14 @@ const HtmlToJsxConverter = () => {
           <select
             id="quote-style"
             value={options.quoteStyle}
-            onChange={(event) =>
+            onChange={(event) => {
               updateOption(
                 'quoteStyle',
                 event.target.value as 'single' | 'double',
-              )
-            }
-            className="rounded-lg border border-border bg-input px-3 py-2 text-sm text-text-primary"
+              );
+              setHasConverted(false);
+            }}
+            className="rounded-lg border border-border bg-input px-3 py-2 text-sm text-text-primary outline-none focus:border-primary"
           >
             <option value="double">Double</option>
             <option value="single">Single</option>
@@ -108,53 +103,163 @@ const HtmlToJsxConverter = () => {
           <select
             id="indent-size"
             value={options.indentSize}
-            onChange={(event) =>
-              updateOption('indentSize', Number(event.target.value))
-            }
-            className="rounded-lg border border-border bg-input px-3 py-2 text-sm text-text-primary"
+            onChange={(event) => {
+              updateOption('indentSize', Number(event.target.value));
+              setHasConverted(false);
+            }}
+            className="rounded-lg border border-border bg-input px-3 py-2 text-sm text-text-primary outline-none focus:border-primary"
           >
             <option value={2}>2 spaces</option>
             <option value={4}>4 spaces</option>
           </select>
         </div>
 
-        <label className="flex items-center gap-2 text-sm text-text-secondary">
+        <label className="flex cursor-pointer items-center gap-2 text-sm text-text-secondary">
           <input
             type="checkbox"
             checked={options.useFragment}
-            onChange={(event) =>
-              updateOption('useFragment', event.target.checked)
-            }
+            onChange={(event) => {
+              updateOption('useFragment', event.target.checked);
+              setHasConverted(false);
+            }}
             className="accent-primary"
           />
           Wrap in React Fragment
         </label>
       </div>
 
-      {result.error && (
+      {/* Editor Panels */}
+      <div
+        className={`grid gap-5 ${
+          hasConverted ? 'lg:grid-cols-2' : 'grid-cols-1'
+        }`}
+      >
+        {/* HTML Input */}
+        <section className="min-w-0 space-y-3">
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="text-sm font-semibold text-text-primary">
+                HTML Input
+              </h3>
+              <p className="text-xs text-text-secondary">
+                Paste or edit your HTML markup
+              </p>
+            </div>
+
+            <span className="rounded-md bg-input px-2 py-1 text-xs text-text-secondary">
+              {html.length} characters
+            </span>
+          </div>
+
+          <textarea
+            id="html-input"
+            value={html}
+            onChange={(event) => handleInputChange(event.target.value)}
+            placeholder={`Paste your HTML here...
+
+Example:
+<div class="container">
+  <h1>Hello World</h1>
+  <button class="btn">Click me</button>
+</div>`}
+            spellCheck={false}
+            autoCapitalize="off"
+            autoComplete="off"
+            className="min-h-80 w-full resize-y rounded-xl border border-border bg-input p-4 font-mono text-sm leading-6 text-text-primary outline-none transition-colors placeholder:text-text-secondary/60 focus:border-primary"
+          />
+
+          <p className="text-xs text-text-secondary">
+            Tip: You can paste complete HTML snippets or individual elements.
+          </p>
+        </section>
+
+        {/* JSX Output - Only after conversion */}
+        {hasConverted && (
+          <section className="min-w-0 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <h3 className="text-sm font-semibold text-text-primary">
+                  JSX Output
+                </h3>
+                <p className="text-xs text-text-secondary">
+                  Your converted React-compatible markup
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleCopy}
+                disabled={!result.jsx}
+                className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm text-text-secondary transition-colors hover:bg-input disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {copied ? <Check size={15} /> : <Copy size={15} />}
+                {copied ? 'Copied' : 'Copy'}
+              </button>
+            </div>
+
+            {result.error ? (
+              <div
+                className="flex min-h-80 items-center justify-center rounded-xl border border-red-500/30 bg-red-500/5 p-5 text-center"
+                role="alert"
+              >
+                <p className="text-sm text-red-500">{result.error}</p>
+              </div>
+            ) : (
+              <textarea
+                id="jsx-output"
+                value={result.jsx}
+                readOnly
+                spellCheck={false}
+                className="min-h-80 w-full resize-y rounded-xl border border-border bg-input p-4 font-mono text-sm leading-6 text-text-primary outline-none"
+              />
+            )}
+
+            {result.jsx && (
+              <p className="text-xs text-text-secondary">
+                {result.jsx.length} characters generated
+              </p>
+            )}
+          </section>
+        )}
+      </div>
+
+      {/* Error */}
+      {!hasConverted && result.error && (
         <p className="text-sm text-red-500" role="alert">
           {result.error}
         </p>
       )}
 
-      <div className="flex flex-wrap gap-3">
+      {/* Actions */}
+      <div className="flex flex-wrap items-center gap-3">
         <button
           type="button"
-          onClick={convert}
-          className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-white hover:opacity-90"
+          onClick={handleConvert}
+          disabled={!html.trim()}
+          className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          <ArrowRightLeft size={16} />
+          <WandSparkles size={16} />
           Convert to JSX
+          <ArrowRight size={15} />
         </button>
+
+        {hasConverted && result.jsx && (
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2.5 text-sm text-text-secondary transition-colors hover:bg-input"
+          >
+            <Clipboard size={15} />
+            Copy JSX
+          </button>
+        )}
 
         <button
           type="button"
-          onClick={() => {
-            clear();
-          }}
-          className="inline-flex items-center gap-2 rounded-lg border border-border px-5 py-2.5 text-sm text-text-secondary hover:bg-input"
+          onClick={handleClear}
+          className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2.5 text-sm text-text-secondary transition-colors hover:bg-input"
         >
-          <RotateCcw size={16} />
+          <RotateCcw size={15} />
           Reset
         </button>
       </div>
