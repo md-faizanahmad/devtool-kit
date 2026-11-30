@@ -24,6 +24,7 @@ import JsonSchemaGenerator from './features/json-schema-generator/JsonSchemaGene
 import OpenApiViewer from './features/openapi-viewer/OpenApiViewer';
 import CssToScssConverter from './features/css-to-scss/CssToScssConverter';
 import HttpHeadersAnalyzer from './features/http-headers-analyzer/HttpHeadersAnalyzer';
+import HtmlToJsxPage from './features/html-to-jsx-converter/HtmlToJsxPage';
 
 function App() {
   const loadSettings = useAppStore((state) => state.loadSettings);
@@ -60,6 +61,7 @@ function App() {
       <Route path="/openapi-viewer" element={<OpenApiViewer />} />
       <Route path="/css-to-scss" element={<CssToScssConverter />} />
       <Route path="/http-headers-analyzer" element={<HttpHeadersAnalyzer />} />
+      <Route path="/html-to-jsx-converter" element={<HtmlToJsxPage />} />
     </Routes>
   );
 }
