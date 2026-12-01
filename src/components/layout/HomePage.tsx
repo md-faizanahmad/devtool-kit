@@ -178,6 +178,13 @@ const tools: Tool[] = [
     path: '/html-to-jsx-converter',
     icon: Code2,
   },
+  {
+    title: 'Color Studio',
+    description:
+      'Build color palettes, preview website themes, and export CSS variables.',
+    path: '/color-studio',
+    icon: Palette,
+  },
 ];
 
 export default function HomePage() {
