@@ -4,22 +4,7 @@ import { useColorTheme } from '../hooks/useColorTheme';
 import type { ThemeColors } from '../color-studio.types';
 import ColorSettings from './ColorSettings';
 import ThemeExport from './ThemeExport';
-
-const COLOR_LABELS: {
-  key: keyof ThemeColors;
-  label: string;
-}[] = [
-  { key: 'primary', label: 'Primary' },
-  { key: 'secondary', label: 'Secondary' },
-  { key: 'background', label: 'Background' },
-  { key: 'surface', label: 'Surface' },
-  { key: 'text', label: 'Text' },
-  { key: 'mutedText', label: 'Muted Text' },
-  { key: 'border', label: 'Border' },
-  { key: 'success', label: 'Success' },
-  { key: 'warning', label: 'Warning' },
-  { key: 'danger', label: 'Danger' },
-];
+import SelectedColorsBar from './SelectedColorsBar';
 
 export default function ColorStudio() {
   const { theme, updateColor, updateThemeName, switchMode, resetTheme } =
@@ -102,42 +87,7 @@ export default function ColorStudio() {
       </section>
 
       {/* Sticky Selected Colors */}
-      <section className="sticky top-0 z-20 -mx-4 border-y border-border bg-background/95 px-4 py-3 backdrop-blur-sm sm:-mx-6 sm:px-6">
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <h2 className="text-sm font-semibold text-text">Selected Colors</h2>
-          <span className="text-xs text-text-secondary">
-            {COLOR_LABELS.length} color tokens
-          </span>
-        </div>
-
-        <div
-          className="flex gap-4 overflow-x-auto pb-1"
-          aria-label="Current theme colors"
-        >
-          {COLOR_LABELS.map(({ key, label }) => (
-            <div
-              key={key}
-              className="flex w-16 shrink-0 flex-col gap-1.5"
-              title={`${label}: ${theme.colors[key]}`}
-            >
-              <div
-                className="h-8 w-full border border-border"
-                style={{ backgroundColor: theme.colors[key] }}
-                aria-label={`${label} color swatch`}
-                role="img"
-              />
-
-              <span className="truncate text-xs text-text-secondary">
-                {label}
-              </span>
-
-              <span className="truncate font-mono text-[10px] text-text">
-                {theme.colors[key].toUpperCase()}
-              </span>
-            </div>
-          ))}
-        </div>
-      </section>
+      <SelectedColorsBar colors={theme.colors} />
 
       {/* Color Settings */}
       <section className="space-y-4">
