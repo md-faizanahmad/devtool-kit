@@ -81,17 +81,17 @@ export default function ThemeExport({
   };
 
   return (
-    <section className="space-y-4 rounded-xl border border-border p-4 sm:p-5">
+    <section className="w-full space-y-4">
       <div>
-        <h2 className="font-semibold text-text">Export Theme</h2>
-        <p className="mt-1 text-sm text-text-secondary">
-          Choose your preferred format, then copy or download your generated
-          theme.
+        <h2 className="text-base font-semibold text-text">Export Theme</h2>
+        <p className="mt-1 text-xs text-text-secondary">
+          Choose a format to copy or download your generated theme.
         </p>
       </div>
 
+      {/* Export Formats */}
       <div
-        className="grid grid-cols-1 gap-2 sm:grid-cols-3"
+        className="flex flex-wrap items-center gap-2"
         role="group"
         aria-label="Export format"
       >
@@ -101,10 +101,10 @@ export default function ThemeExport({
             type="button"
             onClick={() => handleFormatChange(option.value)}
             aria-pressed={format === option.value}
-            className={`min-h-11 rounded-lg border px-3 py-2.5 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+            className={`min-h-9 px-3 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
               format === option.value
-                ? 'border-primary bg-primary/10 text-primary'
-                : 'border-border text-text-secondary hover:bg-input hover:text-text'
+                ? 'bg-primary text-white'
+                : 'bg-input text-text-secondary hover:text-text'
             }`}
           >
             {option.label}
@@ -112,43 +112,44 @@ export default function ThemeExport({
         ))}
       </div>
 
-      <div className="space-y-2">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-sm font-medium text-text">
-            Generated Output
-          </span>
-          <span className="text-xs text-text-secondary">
-            {selectedOption.extension.toUpperCase()} format
+      {/* Generated Code */}
+      <div className="min-w-0 space-y-2">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="text-sm font-medium text-text">Generated Output</h3>
+
+          <span className="shrink-0 text-xs text-text-secondary">
+            .{selectedOption.extension}
           </span>
         </div>
 
-        <pre className="max-h-105 min-h-48 overflow-auto rounded-lg border border-border bg-input p-4 text-xs leading-6 text-text sm:text-sm">
+        <pre className="max-h-105 min-h-48 overflow-auto bg-input p-3 text-xs leading-6 text-text sm:p-4 sm:text-sm">
           <code>{generatedCode}</code>
         </pre>
       </div>
 
       {downloadError && (
-        <p className="text-sm text-danger" role="alert">
+        <p className="text-xs text-danger" role="alert">
           {downloadError}
         </p>
       )}
 
-      <div className="flex flex-col gap-2 sm:flex-row">
+      {/* Actions */}
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          className="inline-flex min-h-10 items-center justify-center gap-2 bg-primary px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
-          {copied ? <Check size={16} /> : <Copy size={16} />}
+          {copied ? <Check size={15} /> : <Copy size={15} />}
           {copied ? 'Copied!' : 'Copy Code'}
         </button>
 
         <button
           type="button"
           onClick={handleDownload}
-          className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg border border-border px-4 py-2.5 text-sm font-medium text-text transition hover:bg-input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          className="inline-flex min-h-10 items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-text-secondary transition-colors hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
-          <Download size={16} />
+          <Download size={15} />
           Download File
         </button>
       </div>
