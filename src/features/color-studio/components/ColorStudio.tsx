@@ -34,14 +34,16 @@ export default function ColorStudio() {
   return (
     <div className="w-full space-y-8">
       {/* Theme Settings */}
-      <section className="space-y-4">
-        <h2 className="text-base font-semibold text-text">Theme Settings</h2>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-          <div className="space-y-2">
+      <section className="space-y-3">
+        <h2 className="text-sm font-semibold text-text">Theme Settings</h2>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
+          {/* Theme Name */}
+          <div className="space-y-1.5">
             <label
               htmlFor="theme-name"
-              className="block text-sm font-medium text-text"
+              className="block text-xs font-medium text-text-secondary"
             >
               Theme Name
             </label>
@@ -56,26 +58,31 @@ export default function ColorStudio() {
                 setIsGenerated(false);
               }}
               placeholder="My Custom Theme"
-              className="w-full border-b border-border bg-transparent px-0 py-2 text-sm text-text outline-none placeholder:text-text-secondary focus:border-primary"
+              className="h-9 w-full border-b border-border bg-transparent px-0 text-sm text-text outline-none placeholder:text-text-secondary focus:border-primary"
             />
           </div>
 
-          <div className="space-y-2">
-            <span className="block text-sm font-medium text-text">
+          {/* Theme Mode */}
+          <div className="space-y-1.5">
+            <span className="block text-xs font-medium text-text-secondary">
               Theme Mode
             </span>
 
-            <div className="flex items-center gap-5">
+            <div
+              className="inline-flex items-center gap-1"
+              role="group"
+              aria-label="Select theme mode"
+            >
               {(['light', 'dark'] as const).map((mode) => (
                 <button
                   key={mode}
                   type="button"
                   onClick={() => handleModeChange(mode)}
                   aria-pressed={theme.mode === mode}
-                  className={`py-2 text-sm capitalize transition-colors ${
+                  className={`min-h-9 min-w-20 px-3 py-2 text-sm font-medium capitalize transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                     theme.mode === mode
-                      ? 'font-semibold text-primary'
-                      : 'text-text-secondary hover:text-text'
+                      ? 'bg-primary text-white'
+                      : 'bg-input text-text-secondary hover:text-text'
                   }`}
                 >
                   {mode}
