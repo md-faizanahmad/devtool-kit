@@ -18,16 +18,16 @@ const COLOR_GROUPS: {
     title: 'Brand Colors',
     description: 'Your main brand identity colors.',
     fields: [
-      { key: 'primary', label: 'Primary Color' },
-      { key: 'secondary', label: 'Secondary Color' },
+      { key: 'primary', label: 'Primary' },
+      { key: 'secondary', label: 'Secondary' },
     ],
   },
   {
     title: 'Background Colors',
     description: 'Page and component backgrounds.',
     fields: [
-      { key: 'background', label: 'Main Background' },
-      { key: 'surface', label: 'Surface / Card Background' },
+      { key: 'background', label: 'Main' },
+      { key: 'surface', label: 'Surface / Card' },
     ],
   },
   {
