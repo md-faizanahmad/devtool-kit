@@ -5,10 +5,10 @@ import BackToTools from '@/shared/BackToTools';
 export default function ColorStudioPage() {
   return (
     <AppLayout>
-      <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:py-8">
+      <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:py-1">
         <BackToTools />
 
-        <div className="space-y-2">
+        <div className="space-y-1">
           <h1 className="text-2xl font-bold text-text sm:text-3xl">
             Color Studio
           </h1>
