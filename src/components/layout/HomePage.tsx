@@ -26,6 +26,7 @@ import {
 import type { LucideIcon } from 'lucide-react';
 import AppLayout from './AppLayout';
 import { ToolSearch } from '@/shared/ToolSearch';
+import { ToolPagination } from '@/shared/ToolPagination';
 
 interface Tool {
   title: string;
@@ -190,7 +191,10 @@ const tools: Tool[] = [
 ];
 
 export default function HomePage() {
+  const PAGE_SIZE = 8;
+
   const [search, setSearch] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
 
   const filteredTools = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -204,6 +208,17 @@ export default function HomePage() {
     );
   }, [search]);
 
+  const totalPages = Math.ceil(filteredTools.length / PAGE_SIZE);
+
+  const paginatedTools = filteredTools.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE,
+  );
+
+  const handleSearchChange = (value: string) => {
+    setSearch(value);
+    setCurrentPage(1);
+  };
   return (
     <AppLayout>
       <div className="mx-auto w-full min-w-0 max-w-5xl">
@@ -218,12 +233,12 @@ export default function HomePage() {
         </header>
 
         <div className="mt-6 sm:mt-8">
-          <ToolSearch value={search} onChange={setSearch} />
+          <ToolSearch value={search} onChange={handleSearchChange} />
         </div>
 
         <div className="mt-6 space-y-2.5 sm:space-y-3">
-          {filteredTools.length > 0 ? (
-            filteredTools.map(({ title, description, path, icon: Icon }) => (
+          {paginatedTools.length > 0 ? (
+            paginatedTools.map(({ title, description, path, icon: Icon }) => (
               <Link
                 key={path}
                 to={path}
@@ -256,6 +271,13 @@ export default function HomePage() {
           )}
         </div>
       </div>
+      <ToolPagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        totalItems={filteredTools.length}
+        pageSize={PAGE_SIZE}
+        onPageChange={setCurrentPage}
+      />
     </AppLayout>
   );
 }
