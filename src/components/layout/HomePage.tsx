@@ -34,10 +34,10 @@ interface Tool {
 
 const tools: Tool[] = [
   {
-    title: 'JSON Formatter',
-    description: 'Format, validate and minify JSON.',
-    path: '/json-formatter',
-    icon: Braces,
+    title: 'API Request Builder',
+    description: 'Build HTTP requests and inspect API responses.',
+    path: '/api-request-builder',
+    icon: Globe,
   },
   {
     title: 'Base64 Converter',
@@ -46,34 +46,100 @@ const tools: Tool[] = [
     icon: Binary,
   },
   {
-    title: 'URL Encoder',
-    description: 'Encode and decode URL components.',
-    path: '/url-encoder',
-    icon: LinkIcon,
-  },
-  {
-    title: 'UUID Generator',
-    description: 'Generate unique UUID v4 identifiers.',
-    path: '/uuid-generator',
-    icon: Dices,
-  },
-  {
-    title: 'Timestamp Converter',
-    description: 'Convert Unix timestamps and dates.',
-    path: '/timestamp-converter',
-    icon: CalendarClock,
-  },
-  {
-    title: 'Text Case Converter',
-    description: 'Transform text into different casing formats.',
-    path: '/text-case-converter',
-    icon: CaseSensitive,
-  },
-  {
     title: 'Color Converter',
     description: 'Convert HEX colors to RGB and HSL.',
     path: '/color-converter',
     icon: Palette,
+  },
+  {
+    title: 'Color Studio',
+    description:
+      'Build color palettes, preview website themes, and export CSS variables.',
+    path: '/color-studio',
+    icon: Palette,
+  },
+  {
+    title: 'Cron Generator',
+    description:
+      'Generate and understand cron expressions for scheduled tasks.',
+    path: '/cron-generator',
+    icon: Timer,
+  },
+  {
+    title: 'CSS Formatter',
+    description: 'Format, minify, and validate CSS stylesheets.',
+    path: '/css-formatter',
+    icon: FileCode,
+  },
+  {
+    title: 'CSS to SCSS Converter',
+    description: 'Convert CSS into clean, nested SCSS syntax.',
+    path: '/css-to-scss',
+    icon: FileCode2,
+  },
+  {
+    title: 'HTML Formatter',
+    description: 'Format, minify, and validate HTML markup.',
+    path: '/html-formatter',
+    icon: CodeXml,
+  },
+  {
+    title: 'HTML to JSX Converter',
+    description:
+      'Convert HTML markup into React-compatible JSX with automatic attribute conversion and formatting options.',
+    path: '/html-to-jsx-converter',
+    icon: Code2,
+  },
+  {
+    title: 'HTTP Headers Analyzer',
+    description:
+      'Inspect HTTP response headers, security policies, caching directives, and CORS configuration.',
+    path: '/http-headers-analyzer',
+    icon: ShieldCheck,
+  },
+  {
+    title: 'JSON Formatter',
+    description: 'Format, validate and minify JSON.',
+    path: '/json-formatter',
+    icon: Braces,
+  },
+  {
+    title: 'JSON Schema Generator',
+    description: 'Generate JSON Schema automatically from JSON data.',
+    path: '/json-schema-generator',
+    icon: FileJson,
+  },
+  {
+    title: 'JSON to TypeScript',
+    description: 'Convert JSON data into TypeScript interfaces and types.',
+    path: '/json-to-typescript',
+    icon: FileCode2,
+  },
+  {
+    title: 'JWT Decoder',
+    description: 'Decode JWT headers, payloads, and inspect token claims.',
+    path: '/jwt-decoder',
+    icon: KeyRound,
+  },
+  {
+    title: 'Markdown Previewer',
+    description: 'Write Markdown and preview formatted content instantly.',
+    path: '/markdown-previewer',
+    icon: FileText,
+  },
+  {
+    title: 'Mock Data Generator',
+    description:
+      'Generate realistic mock data in JSON, CSV, XML, YAML, SQL, and HTML formats.',
+    path: '/json-mock-data-generator',
+    icon: Code2,
+  },
+  {
+    title: 'OpenAPI Viewer',
+    description:
+      'Explore OpenAPI specifications, endpoints, parameters, and responses.',
+    path: '/openapi-viewer',
+    icon: BookOpen,
   },
   {
     title: 'Password Generator',
@@ -89,101 +155,35 @@ const tools: Tool[] = [
     icon: Regex,
   },
   {
-    title: 'Markdown Previewer',
-    description: 'Write Markdown and preview formatted content instantly.',
-    path: '/markdown-previewer',
-    icon: FileText,
-  },
-  {
-    title: 'HTML Formatter',
-    description: 'Format, minify, and validate HTML markup.',
-    path: '/html-formatter',
-    icon: CodeXml,
-  },
-  {
-    title: 'CSS Formatter',
-    description: 'Format, minify, and validate CSS stylesheets.',
-    path: '/css-formatter',
-    icon: FileCode,
-  },
-  {
-    title: 'JWT Decoder',
-    description: 'Decode JWT headers, payloads, and inspect token claims.',
-    path: '/jwt-decoder',
-    icon: KeyRound,
-  },
-  {
-    title: 'Cron Generator',
-    description:
-      'Generate and understand cron expressions for scheduled tasks.',
-    path: '/cron-generator',
-    icon: Timer,
-  },
-  {
-    title: 'JSON to TypeScript',
-    description: 'Convert JSON data into TypeScript interfaces and types.',
-    path: '/json-to-typescript',
-    icon: FileCode2,
-  },
-  {
-    title: 'API Request Builder',
-    description: 'Build HTTP requests and inspect API responses.',
-    path: '/api-request-builder',
-    icon: Globe,
-  },
-  {
-    title: 'Mock Data Generator',
-    description:
-      'Generate realistic mock data in JSON, CSV, XML, YAML, SQL, and HTML formats.',
-    path: '/json-mock-data-generator',
-    icon: Code2,
-  },
-  {
     title: 'SQL Formatter',
     description:
       'Format, beautify, and minify SQL queries with customizable options.',
-    path: 'sql-formatter',
+    path: '/sql-formatter',
     icon: Database,
   },
   {
-    title: 'JSON Schema Generator',
-    description: 'Generate JSON Schema automatically from JSON data.',
-    path: '/json-schema-generator',
-    icon: FileJson,
+    title: 'Text Case Converter',
+    description: 'Transform text into different casing formats.',
+    path: '/text-case-converter',
+    icon: CaseSensitive,
   },
   {
-    title: 'OpenAPI Viewer',
-    description:
-      'Explore OpenAPI specifications, endpoints, parameters, and responses.',
-    path: '/openapi-viewer',
-    icon: BookOpen,
+    title: 'Timestamp Converter',
+    description: 'Convert Unix timestamps and dates.',
+    path: '/timestamp-converter',
+    icon: CalendarClock,
   },
   {
-    title: 'CSS to SCSS Converter',
-    description: 'Convert CSS into clean, nested SCSS syntax.',
-    path: '/css-to-scss',
-    icon: FileCode2,
+    title: 'URL Encoder',
+    description: 'Encode and decode URL components.',
+    path: '/url-encoder',
+    icon: LinkIcon,
   },
   {
-    title: 'HTTP Headers Analyzer',
-    description:
-      'Inspect HTTP response headers, security policies, caching directives, and CORS configuration.',
-    path: '/http-headers-analyzer',
-    icon: ShieldCheck,
-  },
-  {
-    title: 'HTML to JSX Converter',
-    description:
-      'Convert HTML markup into React-compatible JSX with automatic attribute conversion and formatting options.',
-    path: '/html-to-jsx-converter',
-    icon: Code2,
-  },
-  {
-    title: 'Color Studio',
-    description:
-      'Build color palettes, preview website themes, and export CSS variables.',
-    path: '/color-studio',
-    icon: Palette,
+    title: 'UUID Generator',
+    description: 'Generate unique UUID v4 identifiers.',
+    path: '/uuid-generator',
+    icon: Dices,
   },
 ];
 
@@ -208,14 +208,14 @@ export default function HomePage() {
             <Link
               key={path}
               to={path}
-              className="group flex min-w-0 items-center gap-3 rounded-lg border border-border p-3 transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:gap-4 sm:p-4"
+              className="group flex min-w-0 items-center gap-3 rounded-lg p-3 transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:gap-4 sm:p-2"
             >
-              <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary sm:size-10">
-                <Icon size={20} />
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-primary/8 text-primary transition-colors group-hover:bg-primary/[0.14] sm:size-10">
+                <Icon size={19} strokeWidth={1.8} />
               </div>
 
               <div className="min-w-0 flex-1">
-                <h3 className="wrap-break-word text-sm font-medium sm:text-base">
+                <h3 className="wrap-break-word text-sm font-medium transition-colors group-hover:text-primary sm:text-base">
                   {title}
                 </h3>
 
