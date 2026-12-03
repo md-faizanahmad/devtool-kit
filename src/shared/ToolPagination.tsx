@@ -19,12 +19,11 @@ export function ToolPagination({
   const endItem = Math.min(currentPage * pageSize, totalItems);
 
   return (
-    <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-border pt-5 sm:flex-row">
-      <p className="text-xs text-text-secondary">
-        Showing {startItem}–{endItem} of {totalItems} tools
-      </p>
-
-      <nav aria-label="Tools pagination" className="flex items-center gap-1">
+    <div className="mt-6 border-t border-border pt-5">
+      <nav
+        aria-label="Tools pagination"
+        className="flex w-full items-center justify-center gap-1"
+      >
         <button
           type="button"
           onClick={() => onPageChange(currentPage - 1)}
@@ -62,6 +61,10 @@ export function ToolPagination({
           Next
         </button>
       </nav>
+
+      <p className="mt-3 text-center text-xs text-text-secondary">
+        Showing {startItem}–{endItem} of {totalItems} tools
+      </p>
     </div>
   );
 }
