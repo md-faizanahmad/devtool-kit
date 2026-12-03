@@ -1,3 +1,4 @@
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import {
   Braces,
@@ -24,6 +25,7 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import AppLayout from './AppLayout';
+import { ToolSearch } from '@/shared/ToolSearch';
 
 interface Tool {
   title: string;
@@ -188,6 +190,20 @@ const tools: Tool[] = [
 ];
 
 export default function HomePage() {
+  const [search, setSearch] = useState('');
+
+  const filteredTools = useMemo(() => {
+    const query = search.trim().toLowerCase();
+
+    if (!query) return tools;
+
+    return tools.filter(
+      ({ title, description }) =>
+        title.toLowerCase().includes(query) ||
+        description.toLowerCase().includes(query),
+    );
+  }, [search]);
+
   return (
     <AppLayout>
       <div className="mx-auto w-full min-w-0 max-w-5xl">
@@ -203,33 +219,43 @@ export default function HomePage() {
           </p>
         </header>
 
-        <div className="mt-6 space-y-2.5 sm:mt-8 sm:space-y-3">
-          {tools.map(({ title, description, path, icon: Icon }) => (
-            <Link
-              key={path}
-              to={path}
-              className="group flex min-w-0 items-center gap-3 rounded-lg p-3 transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:gap-4 sm:p-2"
-            >
-              <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-primary/8 text-primary transition-colors group-hover:bg-primary/[0.14] sm:size-10">
-                <Icon size={19} strokeWidth={1.8} />
-              </div>
+        <div className="mt-6 sm:mt-8">
+          <ToolSearch value={search} onChange={setSearch} />
+        </div>
 
-              <div className="min-w-0 flex-1">
-                <h3 className="wrap-break-word text-sm font-medium transition-colors group-hover:text-primary sm:text-base">
-                  {title}
-                </h3>
+        <div className="mt-6 space-y-2.5 sm:space-y-3">
+          {filteredTools.length > 0 ? (
+            filteredTools.map(({ title, description, path, icon: Icon }) => (
+              <Link
+                key={path}
+                to={path}
+                className="group flex min-w-0 items-center gap-3 rounded-lg p-3 transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:gap-4 sm:p-2"
+              >
+                <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-primary/8 text-primary transition-colors group-hover:bg-primary/[0.14] sm:size-10">
+                  <Icon size={19} strokeWidth={1.8} />
+                </div>
 
-                <p className="mt-1 wrap-break-word text-xs leading-5 text-text-secondary sm:text-sm">
-                  {description}
-                </p>
-              </div>
+                <div className="min-w-0 flex-1">
+                  <h3 className="wrap-break-word text-sm font-medium transition-colors group-hover:text-primary sm:text-base">
+                    {title}
+                  </h3>
 
-              <ArrowRight
-                size={16}
-                className="ml-1 shrink-0 text-text-muted transition-transform group-hover:translate-x-1"
-              />
-            </Link>
-          ))}
+                  <p className="mt-1 wrap-break-word text-xs leading-5 text-text-secondary sm:text-sm">
+                    {description}
+                  </p>
+                </div>
+
+                <ArrowRight
+                  size={16}
+                  className="ml-1 shrink-0 text-text-muted transition-transform group-hover:translate-x-1"
+                />
+              </Link>
+            ))
+          ) : (
+            <p className="py-8 text-center text-sm text-text-secondary">
+              No tools found for "{search}".
+            </p>
+          )}
         </div>
       </div>
     </AppLayout>
