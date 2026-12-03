@@ -14,7 +14,7 @@ export function ToolSearch({ value, onChange }: ToolSearchProps) {
       />
 
       <input
-        type="search"
+        type="text"
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder="Search developer tools..."
