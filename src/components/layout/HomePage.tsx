@@ -209,9 +209,7 @@ export default function HomePage() {
       <div className="mx-auto w-full min-w-0 max-w-5xl">
         <header className="space-y-2">
           <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            Your tools.
-            <br />
-            One workspace.
+            Your tools. One <span className="text-green-700">workspace</span>.
           </h2>
 
           <p className="max-w-xl text-sm leading-6 text-text-secondary sm:text-base">
