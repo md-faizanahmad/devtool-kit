@@ -4,6 +4,7 @@ interface ToolPaginationProps {
   totalItems: number;
   pageSize: number;
   onPageChange: (page: number) => void;
+  ariaLabel?: string;
 }
 
 export function ToolPagination({
@@ -12,6 +13,7 @@ export function ToolPagination({
   totalItems,
   pageSize,
   onPageChange,
+  ariaLabel = 'Pagination',
 }: ToolPaginationProps) {
   if (totalPages <= 1) return null;
 
@@ -21,7 +23,7 @@ export function ToolPagination({
   return (
     <div className="mt-6 border-t border-border pt-5">
       <nav
-        aria-label="Tools pagination"
+        aria-label={ariaLabel}
         className="flex w-full items-center justify-center gap-1"
       >
         <button
@@ -63,7 +65,7 @@ export function ToolPagination({
       </nav>
 
       <p className="mt-3 text-center text-xs text-text-secondary">
-        Showing {startItem}–{endItem} of {totalItems} tools
+        Showing {startItem}–{endItem} of {totalItems} items
       </p>
     </div>
   );
