@@ -191,7 +191,7 @@ const tools: Tool[] = [
 ];
 
 export default function HomePage() {
-  const PAGE_SIZE = 8;
+  const PAGE_SIZE = 4;
 
   const [search, setSearch] = useState('');
   const [currentPage, setCurrentPage] = useState(1);

@@ -24,6 +24,7 @@ function AppLayout({ children }: AppLayoutProps) {
 
       <footer className="border-t border-border pt-4">
         <p className="text-xs text-text-muted">Built for developers</p>
+        <a href="mdfaizanahmad.in">By Md Faizan Ahmad</a>
       </footer>
     </main>
   );
