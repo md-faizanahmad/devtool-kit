@@ -22,6 +22,7 @@ import {
   FileJson,
   BookOpen,
   ShieldCheck,
+  PackageSearch,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import AppLayout from './AppLayout';
@@ -187,6 +188,13 @@ const tools: Tool[] = [
     description: 'Generate unique UUID v4 identifiers.',
     path: '/uuid-generator',
     icon: Dices,
+  },
+  {
+    title: 'Dependency Analyzer',
+    description:
+      'Analyze project dependencies, filter packages, and export dependency reports.',
+    path: '/dependency-analyzer',
+    icon: PackageSearch,
   },
 ];
 

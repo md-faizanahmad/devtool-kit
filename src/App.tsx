@@ -26,6 +26,7 @@ import CssToScssConverter from './features/css-to-scss/CssToScssConverter';
 import HttpHeadersAnalyzer from './features/http-headers-analyzer/HttpHeadersAnalyzer';
 import HtmlToJsxPage from './features/html-to-jsx-converter/HtmlToJsxPage';
 import ColorStudioPage from './features/color-studio/ColorStudioPage';
+import DependencyAnalyzerPage from './features/dependency-analyzer/DependencyAnalyzerPage';
 
 function App() {
   const loadSettings = useAppStore((state) => state.loadSettings);
@@ -64,6 +65,7 @@ function App() {
       <Route path="/http-headers-analyzer" element={<HttpHeadersAnalyzer />} />
       <Route path="/html-to-jsx-converter" element={<HtmlToJsxPage />} />
       <Route path="/color-studio" element={<ColorStudioPage />} />
+      <Route path="/dependency-analyzer" element={<DependencyAnalyzerPage />} />
     </Routes>
   );
 }

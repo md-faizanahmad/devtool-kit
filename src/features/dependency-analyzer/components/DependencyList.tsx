@@ -147,7 +147,7 @@ export default function DependencyList({ dependencies }: DependencyListProps) {
           No dependencies found.
         </p>
       ) : (
-        <div className="max-h-[480px] overflow-auto">
+        <div className="max-h-120 overflow-auto">
           <table className="w-full text-left text-sm">
             <thead className="sticky top-0 bg-background text-xs text-text-secondary">
               <tr>
@@ -163,7 +163,7 @@ export default function DependencyList({ dependencies }: DependencyListProps) {
                   key={`${dependency.type}-${dependency.name}`}
                   className="border-t border-border"
                 >
-                  <td className="max-w-[220px] truncate px-3 py-3 font-medium text-text">
+                  <td className="max-w-55 truncate px-3 py-3 font-medium text-text">
                     {dependency.name}
                   </td>
 
