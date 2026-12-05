@@ -70,16 +70,10 @@ const tools: Tool[] = [
     icon: Timer,
   },
   {
-    title: 'CSS Formatter',
-    description: 'Format, minify, and validate CSS stylesheets.',
-    path: '/css-formatter',
+    title: 'CSS Toolkit',
+    description: 'Format, minify, validate CSS, and convert CSS into SCSS.',
+    path: '/css-toolkit',
     icon: FileCode,
-  },
-  {
-    title: 'CSS to SCSS Converter',
-    description: 'Convert CSS into clean, nested SCSS syntax.',
-    path: '/css-to-scss',
-    icon: FileCode2,
   },
   {
     title: 'HTML Formatter',
