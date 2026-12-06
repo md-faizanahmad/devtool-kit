@@ -78,6 +78,9 @@ body,
 .markdown-preview {
   overflow-wrap: anywhere;
 }
+button {
+  cursor: pointer;
+}
 
 .markdown-preview h1,
 .markdown-preview h2,
