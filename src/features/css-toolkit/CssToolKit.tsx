@@ -82,6 +82,7 @@ const CssToolkit = () => {
 
   const handleOperationChange = (operation: CssOperation) => {
     setActiveOperation(operation);
+    setInput('');
     setOutput('');
     setError(null);
     setHasProcessed(false);
