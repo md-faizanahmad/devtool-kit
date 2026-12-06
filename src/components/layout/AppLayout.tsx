@@ -22,9 +22,23 @@ function AppLayout({ children }: AppLayoutProps) {
 
       <section className="py-6">{children}</section>
 
-      <footer className="border-t border-border pt-4">
+      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
         <p className="text-xs text-text-muted">Built for developers</p>
-        <a href="mdfaizanahmad.in">By Md Faizan Ahmad</a>
+
+        <div className="flex items-center gap-4 text-xs text-text-secondary">
+          <a href="#about" className="transition-colors hover:text-primary">
+            About
+          </a>
+
+          <a
+            href="https://mdfaizanahmad.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-primary"
+          >
+            By Md Faizan Ahmad
+          </a>
+        </div>
       </footer>
     </main>
   );
