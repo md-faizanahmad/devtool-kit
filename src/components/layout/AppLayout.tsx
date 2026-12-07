@@ -19,9 +19,7 @@ function AppLayout({ children }: AppLayoutProps) {
           </div>
         </div>
       </header>
-
       <section className="py-6">{children}</section>
-
       <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
         <p className="text-xs text-text-muted">Built for developers</p>
 
